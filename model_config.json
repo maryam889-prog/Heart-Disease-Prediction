@@ -1,0 +1,86 @@
+{
+  "project": "AI-Based Heart Disease Prediction and Patient Risk Assessment Using Deep Learning",
+  "dataset": "UCI Cleveland Heart Disease Dataset",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "categorical_features": [
+    "sex",
+    "fbs",
+    "exang",
+    "cp",
+    "restecg",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "binary_features": [
+    "sex",
+    "fbs",
+    "exang"
+  ],
+  "nominal_features": [
+    "cp",
+    "restecg",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "numerical_features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+  ],
+  "target_mapping": {
+    "0": "No heart disease",
+    "1": "Heart disease present (original values 1-4)"
+  },
+  "selected_experiment": "Adam_bs32_dropout02_epochs120",
+  "selected_hyperparameters": {
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "batch_size": 32,
+    "dropout": 0.2,
+    "weight_decay": 0,
+    "batch_normalization": true,
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "max_epochs": 120
+  },
+  "threshold": 0.5,
+  "architecture": {
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "activation": "ReLU",
+    "batch_normalization": true,
+    "dropout": 0.2,
+    "output": "1 neuron, sigmoid"
+  },
+  "loss": "binary_crossentropy",
+  "framework": "TensorFlow/Keras",
+  "seed": 42,
+  "training": {
+    "max_epochs": 120,
+    "batch_size": 32,
+    "early_stopping_monitor": "val_loss",
+    "early_stopping_patience": 15
+  }
+}
